@@ -1,0 +1,79 @@
+
+# ==========================================
+# NEXUS AI - Git Ignore Configuration
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node.js and frontend
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+npm-debug.log*
+
+# Machine learning artifacts
+mlruns/
+checkpoints/
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+
+# Generated datasets
+datasets/raw/
+datasets/processed/
+*.parquet
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Application logs
+logs/
+*.log
+
+# Generated applications
+generated_projects/
+workspaces/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
