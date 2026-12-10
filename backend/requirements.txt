@@ -1,0 +1,21 @@
+
+# NEXUS AI - Backend Dependencies
+
+# Web Framework and Application Server
+fastapi
+uvicorn[standard]
+
+# Data Validation and Configuration
+pydantic
+pydantic-settings
+python-dotenv
+
+# HTTP Client
+httpx
+
+# Testing
+pytest
+pytest-asyncio
+
+# Code Quality and Formatting
+ruff
