@@ -11,15 +11,20 @@ from fastapi import FastAPI
 
 from app.api.v1.endpoints.system import health_check, root
 from app.api.v1.router import api_router
+from app.core.config import get_settings
 from app.schemas.system import HealthResponse, RootResponse
+
+# Load centralised application settings
+settings = get_settings()
 
 # Initialise the FastAPI application
 app = FastAPI(
-    title="NEXUS AI",
+    title=settings.app_name,
     description=(
         "Multi-Model Autonomous Software Engineering & Data Intelligence Platform"
     ),
-    version="0.1.0",
+    version=settings.app_version,
+    debug=settings.debug,
 )
 
 # Register versioned API endpoints

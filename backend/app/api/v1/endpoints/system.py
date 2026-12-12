@@ -7,6 +7,7 @@ system health monitoring endpoints.
 
 from fastapi import APIRouter, status
 
+from app.core.config import get_settings
 from app.schemas.system import (
     HealthResponse,
     RootResponse,
@@ -25,11 +26,13 @@ router = APIRouter(tags=["System"])
 async def root() -> RootResponse:
     """Return basic application information."""
 
+    settings = get_settings()
+
     return RootResponse(
-        application="NEXUS AI",
-        version="0.1.0",
+        application=settings.app_name,
+        version=settings.app_version,
         status="running",
-        message="Welcome to NEXUS AI",
+        message=f"Welcome to {settings.app_name}",
         developer="Niranjan Babu",
     )
 
@@ -43,10 +46,12 @@ async def root() -> RootResponse:
 async def health_check() -> HealthResponse:
     """Return the current backend health status."""
 
+    settings = get_settings()
+
     return HealthResponse(
         status="healthy",
         service="nexus-ai-backend",
-        version="0.1.0",
+        version=settings.app_version,
     )
 
 
@@ -59,14 +64,16 @@ async def health_check() -> HealthResponse:
 async def system_info() -> SystemInfoResponse:
     """Return detailed application metadata."""
 
+    settings = get_settings()
+
     return SystemInfoResponse(
-        application="NEXUS AI",
-        version="0.1.0",
+        application=settings.app_name,
+        version=settings.app_version,
         description=(
             "Multi-Model Autonomous Software Engineering & Data Intelligence Platform"
         ),
         developer="Niranjan Babu",
-        environment="development",
+        environment=settings.app_env,
         api_version="v1",
         status="operational",
     )
