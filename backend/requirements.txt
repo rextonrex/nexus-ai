@@ -16,6 +16,7 @@ httpx
 # Testing
 pytest
 pytest-asyncio
+pytest-cov
 
 # Code Quality and Formatting
 ruff
