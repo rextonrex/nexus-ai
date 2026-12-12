@@ -1,0 +1,60 @@
+
+/*
+ * NEXUS AI - Design Tokens
+ *
+ * Centralised visual design system.
+ * Developed by Niranjan Babu.
+ */
+
+@theme {
+  /* Typography */
+
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Background colours */
+
+  --color-nexus-background: #09090b;
+  --color-nexus-surface: #111113;
+  --color-nexus-elevated: #18181b;
+  --color-nexus-hover: #202024;
+
+  /* Borders */
+
+  --color-nexus-border: #27272a;
+  --color-nexus-border-hover: #3f3f46;
+
+  /* Brand colours */
+
+  --color-nexus-primary: #8b5cf6;
+  --color-nexus-primary-hover: #7c3aed;
+  --color-nexus-accent: #a78bfa;
+
+  /* Text colours */
+
+  --color-nexus-text: #f4f4f5;
+  --color-nexus-muted: #a1a1aa;
+  --color-nexus-secondary: #71717a;
+
+  /* Semantic colours */
+
+  --color-nexus-success: #10b981;
+  --color-nexus-warning: #f59e0b;
+  --color-nexus-error: #ef4444;
+  --color-nexus-info: #3b82f6;
+
+  /* Border radius */
+
+  --radius-nexus-sm: 6px;
+  --radius-nexus-md: 8px;
+  --radius-nexus-lg: 12px;
+  --radius-nexus-xl: 16px;
+
+  /* Shadows */
+
+  --shadow-nexus-card:
+    0 4px 16px rgb(0 0 0 / 15%);
+
+  --shadow-nexus-glow:
+    0 0 24px rgb(139 92 246 / 15%);
+}

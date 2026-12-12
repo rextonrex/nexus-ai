@@ -1,15 +1,30 @@
 
 @import "tailwindcss";
+@import "./styles/tokens.css";
+
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
 :root {
-  font-family: Inter, Arial, sans-serif;
-  color: #f4f4f5;
-  background-color: #09090b;
+  font-family: var(--font-sans);
+  color: var(--color-nexus-text);
+  background-color: var(--color-nexus-background);
 
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -22,6 +37,51 @@ body {
   min-height: 100vh;
 }
 
-button {
+button:not(:disabled) {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background-color: rgb(139 92 246 / 30%);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-nexus-accent);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-nexus-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-nexus-border-hover);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-nexus-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

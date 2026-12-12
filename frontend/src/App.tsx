@@ -1,103 +1,248 @@
 
+import { useState } from 'react'
+
 import {
   BrainCircuit,
-  Code2,
-  Database,
-  Workflow,
-  CheckCircle2,
+  FolderKanban,
+  Activity,
+  Bot,
+  ChartNoAxesCombined,
 } from 'lucide-react'
 
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
-import '@fontsource/inter/700.css'
+import { Button } from './components/ui/Button'
+import { Badge } from './components/ui/Badge'
+import { Card } from './components/ui/Card'
+import { Skeleton } from './components/ui/Skeleton'
+import { MetricCard } from './components/ui/MetricCard'
 
-const features = [
-  {
-    title: 'Multi-Model Intelligence',
-    description: 'GPT, Claude and Gemini integration.',
-    icon: BrainCircuit,
-  },
-  {
-    title: 'Autonomous Engineering',
-    description: 'AI-powered software development.',
-    icon: Code2,
-  },
-  {
-    title: 'Data Intelligence',
-    description: 'Advanced analytics and data processing.',
-    icon: Database,
-  },
-  {
-    title: 'Agent Orchestration',
-    description: 'Collaborative multi-agent workflows.',
-    icon: Workflow,
-  },
+import { LoadingState } from './components/common/LoadingState'
+import { EmptyState } from './components/common/EmptyState'
+import { ErrorState } from './components/common/ErrorState'
+
+import { APP_CONFIG } from './constants/app'
+
+type ViewState =
+  | 'loading'
+  | 'skeleton'
+  | 'empty'
+  | 'error'
+  | 'success'
+
+const views: ViewState[] = [
+  'loading',
+  'skeleton',
+  'empty',
+  'error',
+  'success',
 ]
 
 function App() {
+  const [view, setView] = useState<ViewState>('success')
+
+  function simulateRequest() {
+    setView('loading')
+
+    window.setTimeout(() => {
+      setView((current) =>
+        current === 'loading' ? 'success' : current,
+      )
+    }, 2500)
+  }
+
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100">
-      <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-6 py-16">
+    <main className="min-h-screen bg-nexus-background text-nexus-text">
 
-        <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10">
-          <BrainCircuit
-            size={42}
-            className="text-violet-400"
-          />
+      <div className="mx-auto max-w-6xl px-6 py-12">
+
+        <header className="mb-8">
+
+          <div className="mb-8 flex items-center gap-3">
+
+            <div className="flex h-12 w-12 items-center justify-center rounded-nexus-lg border border-nexus-primary/30 bg-nexus-primary/10">
+
+              <BrainCircuit
+                size={26}
+                className="text-nexus-accent"
+              />
+
+            </div>
+
+            <div>
+              <h1 className="text-xl font-bold">
+                NEXUS AI
+              </h1>
+
+              <p className="text-xs text-nexus-muted">
+                Autonomous Intelligence Platform
+              </p>
+            </div>
+
+          </div>
+
+          <Badge variant="primary" dot>
+            Design System Preview
+          </Badge>
+
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight">
+            Application States
+          </h2>
+
+          <p className="mt-2 text-sm text-nexus-muted">
+            Preview reusable loading, empty,
+            error and success states.
+          </p>
+
+        </header>
+
+        <div className="mb-6 flex flex-wrap gap-2">
+
+          {views.map((item) => (
+            <Button
+              key={item}
+              variant={view === item ? 'primary' : 'outline'}
+              onClick={() => setView(item)}
+              aria-pressed={view === item}
+              className="capitalize"
+            >
+              {item}
+            </Button>
+          ))}
+
         </div>
 
-        <div className="mb-5 flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-400">
-          <CheckCircle2 size={14} />
-          Frontend Foundation Ready
-        </div>
+        <Card className="min-h-80 p-6">
 
-        <h1 className="text-center text-5xl font-bold tracking-tight md:text-7xl">
-          NEXUS <span className="text-violet-400">AI</span>
-        </h1>
+          {view === 'loading' && (
+            <LoadingState
+              title="Preparing workspace"
+              description="Please wait while your engineering workspace is being prepared."
+            />
+          )}
 
-        <p className="mt-5 max-w-2xl text-center text-lg leading-relaxed text-zinc-400">
-          Multi-Model Autonomous Software Engineering
-          &amp; Data Intelligence Platform
-        </p>
+          {view === 'skeleton' && (
+            <div
+              role="status"
+              aria-label="Loading dashboard metrics"
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
 
-        <div className="mt-14 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => {
-            const Icon = feature.icon
+              {Array.from({ length: 4 }).map((_, index) => (
+                <Card
+                  key={index}
+                  className="space-y-4 p-5"
+                >
+                  <div className="flex items-center justify-between">
 
-            return (
-              <div
-                key={feature.title}
-                className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-6 transition-colors hover:border-violet-500/50"
-              >
-                <Icon
-                  size={26}
-                  className="mb-5 text-violet-400"
+                    <Skeleton className="h-4 w-24" />
+
+                    <Skeleton className="h-9 w-9" />
+
+                  </div>
+
+                  <Skeleton className="h-9 w-16" />
+
+                  <Skeleton className="h-3 w-full" />
+
+                </Card>
+              ))}
+
+            </div>
+          )}
+
+          {view === 'empty' && (
+            <EmptyState
+              title="No projects yet"
+              description="Create your first project and start building with autonomous AI agents."
+              icon={FolderKanban}
+              actionLabel="Load Demo Projects"
+              onAction={simulateRequest}
+            />
+          )}
+
+          {view === 'error' && (
+            <ErrorState
+              title="Connection failed"
+              description="This is a simulated backend connection error. Click below to test recovery."
+              onRetry={simulateRequest}
+            />
+          )}
+
+          {view === 'success' && (
+            <div>
+
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+
+                <div>
+                  <h3 className="text-lg font-semibold">
+                    Workspace Overview
+                  </h3>
+
+                  <p className="mt-1 text-sm text-nexus-muted">
+                    Illustrative dashboard metrics.
+                  </p>
+                </div>
+
+                <Badge variant="success" dot>
+                  Demo loaded
+                </Badge>
+
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+                <MetricCard
+                  title="Total Projects"
+                  value="04"
+                  icon={FolderKanban}
+                  description="2 in progress"
                 />
 
-                <h2 className="mb-2 text-sm font-semibold">
-                  {feature.title}
-                </h2>
+                <MetricCard
+                  title="AI Agents"
+                  value="06"
+                  icon={Bot}
+                  description="Planned agent roles"
+                />
 
-                <p className="text-sm leading-relaxed text-zinc-500">
-                  {feature.description}
-                </p>
+                <MetricCard
+                  title="Tasks Executed"
+                  value="128"
+                  icon={Activity}
+                  description="Sample execution data"
+                />
+
+                <MetricCard
+                  title="Success Rate"
+                  value="98%"
+                  icon={ChartNoAxesCombined}
+                  description="Illustrative performance"
+                />
+
               </div>
-            )
-          })}
-        </div>
 
-        <footer className="mt-16 text-center text-xs leading-relaxed text-zinc-600">
-          <p>NEXUS AI · Version 0.1.0</p>
+            </div>
+          )}
+
+        </Card>
+
+        <footer className="mt-12 border-t border-nexus-border pt-6 text-center text-xs text-nexus-muted">
+
+          <p>
+            {APP_CONFIG.name} · Version {APP_CONFIG.version}
+          </p>
+
           <p className="mt-2">
-            Developed by Niranjan Babu
+            Developed by {APP_CONFIG.developer}
           </p>
+
           <p className="mt-1">
-            © 2026 NEXUS AI. All rights reserved.
+            {APP_CONFIG.copyright}
           </p>
+
         </footer>
 
       </div>
+
     </main>
   )
 }
