@@ -1,5 +1,5 @@
 """
-NEXUS AI - Backend Application
+NEXUS AI - Backend Application.
 
 Multi-Model Autonomous Software Engineering
 and Data Intelligence Platform.
@@ -8,6 +8,10 @@ Developed by Niranjan Babu.
 """
 
 from fastapi import FastAPI
+
+from app.api.v1.endpoints.system import health_check, root
+from app.api.v1.router import api_router
+from app.schemas.system import HealthResponse, RootResponse
 
 # Initialise the FastAPI application
 app = FastAPI(
@@ -18,24 +22,24 @@ app = FastAPI(
     version="0.1.0",
 )
 
+# Register versioned API endpoints
+app.include_router(api_router)
 
-# Root endpoint
-@app.get("/", tags=["System"])
-async def root():
-    return {
-        "application": "NEXUS AI",
-        "version": "0.1.0",
-        "status": "running",
-        "message": "Welcome to NEXUS AI",
-        "developer": "Niranjan Babu",
-    }
+# Preserve existing system endpoints
+app.add_api_route(
+    "/",
+    root,
+    methods=["GET"],
+    response_model=RootResponse,
+    tags=["System"],
+    summary="Application welcome",
+)
 
-
-# Health check endpoint
-@app.get("/health", tags=["System"])
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "nexus-ai-backend",
-        "version": "0.1.0",
-    }
+app.add_api_route(
+    "/health",
+    health_check,
+    methods=["GET"],
+    response_model=HealthResponse,
+    tags=["System"],
+    summary="System health check",
+)
