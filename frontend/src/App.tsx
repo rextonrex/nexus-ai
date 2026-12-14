@@ -7,6 +7,8 @@
 import { BrowserRouter } from 'react-router-dom'
 
 import { Sidebar } from './components/layout/Sidebar'
+import { Header } from './components/layout/Header'
+
 import { AppRoutes } from './routes/AppRoutes'
 import { useSidebar } from './hooks/useSidebar'
 import { APP_CONFIG } from './constants/app'
@@ -19,24 +21,35 @@ function App() {
 
   return (
     <BrowserRouter>
-
       <div className="flex min-h-screen bg-nexus-background text-nexus-text">
+
+        {/* Application sidebar */}
 
         <Sidebar
           isCollapsed={isCollapsed}
           onToggle={toggleSidebar}
         />
 
+        {/* Main application workspace */}
+
         <div className="flex min-w-0 flex-1 flex-col">
 
+          {/* Application header */}
+
+          <Header
+            isCollapsed={isCollapsed}
+            onToggleSidebar={toggleSidebar}
+          />
+
+          {/* Routed page content */}
+
           <main className="flex-1 p-6 lg:p-8">
-
             <AppRoutes />
-
           </main>
 
-          <footer className="border-t border-nexus-border px-6 py-5">
+          {/* Application footer */}
 
+          <footer className="border-t border-nexus-border px-6 py-5">
             <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] text-nexus-muted">
 
               <p>
@@ -52,13 +65,10 @@ function App() {
               </p>
 
             </div>
-
           </footer>
 
         </div>
-
       </div>
-
     </BrowserRouter>
   )
 }
